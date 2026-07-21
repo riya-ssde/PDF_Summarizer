@@ -31,8 +31,9 @@ def SummarizePDFContent(pdf):
         llm_sampling_temperature = 0.1
 
         response = GetResponseFromLLM(query, similar_data, prompt_template, llm_model, llm_sampling_temperature)
-
-        return response
+        clean_response = response.replace("Here is a summary of the content:", "")
+        
+        return clean_response
     
     except Exception as e:
         logger.exception("Issues while generating PDF summary")
