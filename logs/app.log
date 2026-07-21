@@ -1,1 +1,13 @@
-2026-07-21 19:32:04,531 | INFO | app.py:16 | Welcome to the PDF Summarizer.
+2026-07-21 20:59:06,972 | INFO | app.py:15 | Welcome to the PDF Summarizer.
+2026-07-21 20:59:11,932 | INFO | pdf_handling.py:14 | Initialized PdfReader Object
+2026-07-21 20:59:12,028 | INFO | pdf_handling.py:18 | Extracted Text from PDF
+2026-07-21 20:59:22,745 | INFO | text_splitter.py:13 | Created TextSplitter
+2026-07-21 20:59:22,746 | INFO | text_splitter.py:16 | Split Input Text into Smaller Chunks
+2026-07-21 20:59:52,269 | INFO | embeddings.py:13 | Generated Embeddings
+2026-07-21 21:00:03,080 | INFO | vector_store.py:14 | Created a Chroma Vector Store from Chunks
+2026-07-21 21:00:12,360 | INFO | vector_store.py:26 | Retrieved the Documents from the Vector Store that are Most Related to the provided Query
+2026-07-21 21:00:17,460 | INFO | vector_store.py:32 | Consolidated Text from all Documents
+2026-07-21 21:00:19,952 | INFO | llm.py:11 | Created Chat Prompt Template
+2026-07-21 21:00:24,505 | INFO | llm.py:17 | Created LLM
+2026-07-21 21:00:35,944 | INFO | llm.py:20 | Created Pipeline for LLM
+2026-07-21 21:01:02,854 | INFO | llm.py:26 | Retrieved Response from LLM

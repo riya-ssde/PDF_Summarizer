@@ -17,8 +17,8 @@ def SummarizePDFContent(pdf):
         embeddings = GenerateEmbeddings(model_name)
         vector_store = CreateVectorStore(pdf_text_chunks, embeddings)
 
-        query = "Summarize the content of the pdf."
-        documents_data = GetSimilarData(query, vector_store)
+        query = "Summarize the content."
+        similar_data = GetSimilarData(query, vector_store)
 
         prompt_template = """
             Answer the question using the context below.
@@ -27,10 +27,10 @@ def SummarizePDFContent(pdf):
             Question: {question}
             """
         
-        llm_model = "gpt-4.1-mini"
+        llm_model = "llama3.1:8b"
         llm_sampling_temperature = 0.1
 
-        response = GetResponseFromLLM(query, documents_data, prompt_template, llm_model, llm_sampling_temperature)
+        response = GetResponseFromLLM(query, similar_data, prompt_template, llm_model, llm_sampling_temperature)
 
         return response
     
