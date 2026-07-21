@@ -36,4 +36,4 @@ def SummarizePDFContent(pdf):
     
     except Exception as e:
         logger.exception("Issues while generating PDF summary")
-        raise PDFSummarizerError(f"Issues while generating PDF summary: {e}") from e
+        raise PDFSummarizerError(f"Issues while generating PDF summary. {e}") from e

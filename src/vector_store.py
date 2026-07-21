@@ -6,8 +6,8 @@ def CreateVectorStore(chunks, embeddings):
 
     try:
 
-        vector_store = Chroma.from_documents(
-            documents=chunks,
+        vector_store = Chroma.from_texts(
+            texts=chunks,
             embedding=embeddings
         )
 
@@ -16,7 +16,7 @@ def CreateVectorStore(chunks, embeddings):
         return vector_store
     
     except Exception as e:
-        raise VectorStoreError(f"Issues while creating Chroma vector store: {e}") from e
+        raise VectorStoreError(f"Issues while creating Chroma vector store. {e}") from e
 
 def GetSimilarData(query, vector_store):
 
@@ -35,4 +35,4 @@ def GetSimilarData(query, vector_store):
     
     except Exception as e:
         logger.exception("Issues while retrieving the documents from the vector store that are most related to the provided query")
-        raise VectorStoreError(f"Issues while retrieving the documents from the vector store that are most related to the provided query: {e}") from e
+        raise VectorStoreError(f"Issues while retrieving the documents from the vector store that are most related to the provided query. {e}") from e

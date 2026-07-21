@@ -29,4 +29,4 @@ def GetResponseFromLLM(query, documents_data, prompt_template, llm_model, llm_sa
     
     except Exception as e:
         logger.exception("Issues while retrieving response from the LLM")
-        raise LLMError(f"Issues while retrieving response from the LLM: {e}") from e
+        raise LLMError(f"Issues while retrieving response from the LLM. {e}") from e

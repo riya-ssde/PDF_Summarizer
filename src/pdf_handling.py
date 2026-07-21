@@ -21,4 +21,4 @@ def GetPDFText(pdf):
     
     except Exception as e:
         logger.exception("Issues while reading PDF")
-        raise PDFHandlingError(f"Issues while reading PDF: {e}") from e
+        raise PDFHandlingError(f"Issues while reading PDF. {e}") from e

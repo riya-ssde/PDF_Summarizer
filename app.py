@@ -1,12 +1,19 @@
 import os
 import streamlit as st
 from dotenv import load_dotenv
-from src.summarizer import SummarizePDFContent
+from src.pdf_content_summarizer import SummarizePDFContent
+from src.utils.logger import logger
 from src.utils.custom_exceptions import *
 
 def UIBuilder():
 
     try:
+
+        os.makedirs("logs", exist_ok=True)
+        with open("logs/app.log", "w"): # Clean the log file.
+            pass
+
+        logger.info("Welcome to the PDF Summarizer.")
 
         load_dotenv()
 
