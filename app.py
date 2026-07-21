@@ -1,21 +1,18 @@
 import os
 import streamlit as st
-from dotenv import load_dotenv
-from src.summarizer import SummarizePDFContent
+from src.pdf_content_summarizer import SummarizePDFContent
+from src.utils.logger import logger
 from src.utils.custom_exceptions import *
 
 def UIBuilder():
 
     try:
 
-        load_dotenv()
+        os.makedirs("logs", exist_ok=True)
+        with open("logs/app.log", "w"): # Clean the log file.
+            pass
 
-        api_key = os.getenv("OPENAI_API_KEY")
-
-        if not api_key:
-            raise ConfigurationError(
-                "OPENAI_API_KEY is missing."
-            )
+        logger.info("Welcome to the PDF Summarizer.")
 
         st.set_page_config(
             page_title="PDF Summarizer",
@@ -40,9 +37,6 @@ def UIBuilder():
 
             st.subheader("Summary:")
             st.write(summary)
-
-    except ConfigurationError as e:
-        st.error(str(e))
     
     except PDFHandlingError as e:
         st.error(str(e))

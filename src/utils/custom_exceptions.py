@@ -16,6 +16,3 @@ class VectorStoreError(PDFSummarizerError):
 
 class LLMError(PDFSummarizerError):
     pass
-
-class ConfigurationError(PDFSummarizerError):
-    pass

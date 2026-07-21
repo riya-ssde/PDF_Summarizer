@@ -1,16 +1,16 @@
-from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from src.utils.logger import logger
 from src.utils.custom_exceptions import LLMError
 
-def GetResponseFromLLM(query, documents_data, prompt_template, llm_model, llm_sampling_temperature):
+def GetResponseFromLLM(query, similar_data, prompt_template, llm_model, llm_sampling_temperature):
 
     try:
 
         prompt = ChatPromptTemplate.from_template(prompt_template)
         logger.info("Created Chat Prompt Template")
 
-        llm = ChatOpenAI(
+        llm = ChatOllama(
             model=llm_model,
             temperature=llm_sampling_temperature
         )
@@ -20,7 +20,7 @@ def GetResponseFromLLM(query, documents_data, prompt_template, llm_model, llm_sa
         logger.info("Created Pipeline for LLM")
 
         result = chain.invoke({
-                "context": documents_data,
+                "context": similar_data,
                 "question": query
         })
         logger.info("Retrieved Response from LLM")
@@ -29,4 +29,4 @@ def GetResponseFromLLM(query, documents_data, prompt_template, llm_model, llm_sa
     
     except Exception as e:
         logger.exception("Issues while retrieving response from the LLM")
-        raise LLMError(f"Issues while retrieving response from the LLM: {e}") from e
+        raise LLMError(f"Issues while retrieving response from the LLM. {e}") from e

@@ -1,10 +1,7 @@
-import os
 import logging
 from pathlib import Path
 
 def createLogger():
-
-    os.makedirs("logs", exist_ok=True)
 
     logger = logging.getLogger("PDF_Summarizer")
     logger.setLevel(logging.INFO)
@@ -16,6 +13,7 @@ def createLogger():
     file_handler = logging.FileHandler(log_file_path)
     file_handler.setFormatter(formatter)
     logger.addHandler(file_handler)
+    logger.propagate = False
 
     return logger
 

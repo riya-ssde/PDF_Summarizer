@@ -16,4 +16,4 @@ def GenerateEmbeddings(model_name):
     
     except Exception as e:
         logger.exception("Issues while generating embeddings")
-        raise EmbeddingError(f"Issues while generating embeddings: {e}") from e
+        raise EmbeddingError(f"Issues while generating embeddings. {e}") from e

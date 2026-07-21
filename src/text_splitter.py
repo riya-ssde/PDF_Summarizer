@@ -19,4 +19,4 @@ def SplitText(text):
     
     except Exception as e:
         logger.exception("Issue while splitting PDF text into chunks")
-        raise TextSplitterError(f"Issue while splitting PDF text into chunks: {e}") from e
+        raise TextSplitterError(f"Issue while splitting PDF text into chunks. {e}") from e
